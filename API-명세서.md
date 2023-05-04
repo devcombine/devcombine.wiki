@@ -1,13 +1,13 @@
 
 ## 회원
 ### 회원 가입
-```POST /join```
+```POST /signup```
 * request
 ```
 {
-   "Id" : "test@gmail.com",
-   "password" : "1234",
-   "username" : "abc"
+   "username" : "test",
+   "password1" : "1234",
+   "password2" : "1234"
 }
 ```
 * response
@@ -15,7 +15,7 @@
 {
 "message":"회원가입이 성공적으로 완료되었습니다.",
  "user_id" : "1",
- "username" : "abc"
+ "username" : "test"
 }
 ```
 
@@ -24,7 +24,7 @@
 * request
 ```
 {
-   "Id" : "test@gmail.com",
+   "username" : "test",
    "password" : "1234"
 }
 ```
@@ -33,7 +33,7 @@
 {
 "message":"로그인에 성공했습니다.",
  "user_id" : "1",
- "access_token" : "?"
+ "access_token" : "{{jwt_token}}"
 }
 ```
 ### 로그아웃
@@ -70,4 +70,17 @@
 ```
 202 OK
 ```
-
+### 찜 여부
+``` POST /courses/{course_id}/likes/check```
+* request
+```
+{
+   "user_id" : 1"
+}
+```
+* response
+```
+{
+  "check": 0
+}
+```
