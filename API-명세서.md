@@ -84,3 +84,11 @@
   "check": 0
 }
 ```
+### 강의별 찜 카운트
+``` POST /courses/{course_id}/likes/count```
+* response
+```
+{
+  "like_count": 5
+}
+```
